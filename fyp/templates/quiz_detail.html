@@ -234,7 +234,7 @@
         
         // Update progress bar
         function updateProgress() {
-            const totalQuestions = {{ quiz_data|length }};
+            const totalQuestions = document.querySelectorAll('.question-card').length;
             const answered = document.querySelectorAll('input[type="radio"]:checked').length;
             const progress = (answered / totalQuestions) * 100;
             
@@ -246,23 +246,19 @@
         document.addEventListener('DOMContentLoaded', function() {
             updateProgress();
             
-            // Auto-select previously selected answers (for review)
-            {% if has_submitted %}
-            {% for question in quiz_data %}
-            const questionIndex = {{ forloop.counter0 }};
-            const correctAnswer = {{ question.correct_answer }};
-            const optionLabel = document.querySelector(`#option-${correctAnswer}-${questionIndex}`).parentElement;
-            optionLabel.classList.add('selected');
-            optionLabel.style.backgroundColor = '#d1e7dd';
-            optionLabel.style.borderColor = '#198754';
-            {% endfor %}
-            {% endif %}
+            // Auto-highlight correct answers for submitted quizzes
+            document.querySelectorAll('.option-input:disabled').forEach(input => {
+                const optionLabel = input.parentElement;
+                optionLabel.classList.add('selected');
+                optionLabel.style.backgroundColor = '#d1e7dd';
+                optionLabel.style.borderColor = '#198754';
+            });
         });
         
         // Form submission confirmation
         document.getElementById('quizForm').addEventListener('submit', function(e) {
             const answered = document.querySelectorAll('input[type="radio"]:checked').length;
-            const totalQuestions = {{ quiz_data|length }};
+            const totalQuestions = document.querySelectorAll('.question-card').length;
             
             if (answered < totalQuestions) {
                 if (!confirm(`You have answered ${answered} out of ${totalQuestions} questions. Do you want to submit anyway?`)) {

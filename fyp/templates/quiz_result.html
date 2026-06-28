@@ -17,16 +17,20 @@
             padding: 2rem;
         }
         .result-header {
-            background: linear-gradient(135deg, 
-                {% if score_percentage >= 70 %}var(--color-success){% elif score_percentage >= 50 %}var(--color-warning){% else %}var(--color-danger){% endif %} 
-                0%, 
-                {% if score_percentage >= 70 %}var(--color-success){% elif score_percentage >= 50 %}var(--color-warning){% else %}var(--color-danger){% endif %} 
-                100%);
             color: white;
             padding: 3rem;
             border-radius: 12px;
             margin-bottom: 2rem;
             text-align: center;
+        }
+        .result-header-success {
+            background: linear-gradient(135deg, var(--color-success) 0%, var(--color-success) 100%);
+        }
+        .result-header-warning {
+            background: linear-gradient(135deg, var(--color-warning) 0%, var(--color-warning) 100%);
+        }
+        .result-header-danger {
+            background: linear-gradient(135deg, var(--color-danger) 0%, var(--color-danger) 100%);
         }
         .score-circle {
             width: 150px;
@@ -132,7 +136,7 @@
         </nav>
         
         <!-- Result Header -->
-        <div class="result-header">
+        <div class="result-header {% if score_percentage >= 70 %}result-header-success{% elif score_percentage >= 50 %}result-header-warning{% else %}result-header-danger{% endif %}">
             <div class="score-circle">
                 <div class="score-text">{{ user_submission.score }}/{{ quiz.total_marks }}</div>
             </div>
